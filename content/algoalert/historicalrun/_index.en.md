@@ -1,6 +1,6 @@
 ---
 title: "Historical replay"
-date: 2026-11-24T18:00:00+01:00
+date: 2026-12-10T18:00:00+01:00
 draft: false
 weight: 15
 archetype: "default"
@@ -29,7 +29,7 @@ A simulation environment holds no copy of its own of the strategy; it refers to 
 
 While a replay of an environment is running, its strategy cannot be changed, not even in the main tenant. A change in the middle of a run would only apply to the remaining days, and the result would no longer match the recorded settings. Change the strategy before or after a run instead.
 
-If you change the strategy between two replays, the second replay gives a different result as soon as the change affects a decision. The new result replaces the previous one. To compare two states of a strategy, note the first result before you change the strategy and replay again.
+If you change the strategy between two replays, the second replay gives a different result as soon as the change affects a decision. The new result replaces the previous one. To compare two states of a strategy, use two simulation environments, see [Comparing two variants](#comparing-two-variants).
 
 {{< mermaid >}}
 graph LR
@@ -104,6 +104,40 @@ The display matches that of the period performance: the group **Benchmark compar
 
 The comparison is calculated anew on every request from the stored equity curve and the current prices. **Calculated at** names the moment, because a later calculation can differ after a price correction or a different default benchmark. When the replay has no completed run or no benchmark is found, the tab says so.
 
+## Simulation comparison
+The tab **Simulation comparison** places the replays of all simulation environments side by side in one table. You find it next to the tab **Alerts** when you click **Rule-based Trading** in the navigation tree. Inside an entered simulation it does not exist, because the environments belong to the main tenant.
+
+Each row stands for one environment with its latest replay; an environment in which no replay has been started yet is missing. At first the replay with the highest **Annualized return** is at the top. All columns can be sorted and filtered. Only completed replays have figures, so the filter of the column **Status** is set to **Completed** when the tab opens. Clear this filter to see running, cancelled and failed replays as well.
+
+Most columns correspond to the figures under [Result](#result). In addition there are:
+
+| Column | Meaning |
+|---|---|
+| **Strategy hierarchy** | The strategy the environment was created for. |
+| **Years** | The length of the period from the **Opening date** to the **End date**. |
+| **End equity** | The equity on the end date in the currency of the environment. |
+| **Calmar ratio** | The annualized return divided by the maximum drawdown. A high value means much return for little decline. If the equity never fell below a previous peak, the column stays empty. |
+| **Win rate %** | The share of the winning trades in all winning and losing trades. |
+
+Expand a row to see how a result came about:
+- **Assumptions** names the options chosen at the start and the **Initialization mode** of the environment.
+- **Result** contains, among others, the **Opening equity**, the **Invested capital** and the **Gain**. The gain is the end equity less the invested capital.
+- **Income and costs** shows the dividends and the FX markup paid.
+- **Run** records when the replay ran and how long the server worked on it. For a replay that was stopped, the **Reason for stopping** is shown here as well.
+- **Calculation conventions** lists the assumptions the replay was calculated under, see the [following section](#calculation-assumptions).
+
+### Comparing two variants
+An environment keeps only its latest replay. Each variant of a strategy therefore needs an environment of its own:
+1. Create two environments from the same strategy, with the same opening date and the same initialization mode. Give them names that tell you which variant they hold.
+2. Start the replay of the first environment and wait until it is completed.
+3. Change the strategy in your main tenant.
+4. Start the replay of the second environment with the same end date and the same options.
+5. Compare the two rows in the tab **Simulation comparison**.
+
+{{% callout warning %}}
+Both environments refer to the same strategy. If you replay the first environment again later, it uses the changed strategy as well, and its previous result is lost. If you want to keep both variants, create two portfolio based strategies.
+{{% /callout %}}
+
 ## Calculation assumptions
 Figures are only as meaningful as the assumptions they were produced under. GT therefore records these with every run and lists them with the result.
 
@@ -174,5 +208,5 @@ Money can only be moved when a currency pair exists in the direction from the gi
 Executions of a rebalancing carry no assignment to a strategy, because the accounting keeps such an assignment only for strategies of the tactical trading level. The strategy involved is visible in the course instead. Where a security is claimed both by an asset class with a target weighting and by a strategy of its own, that strategy reports the security as undecidable. Assign a security to one asset class only.
 
 {{% callout style="info" title="Results are replaced" %}}
-Exactly one run is kept per simulation environment. Replaying again restores the opening state and replaces the previous result together with its course. To compare two periods side by side, create a second simulation environment. **Delete simulation** removes its run as well; while a replay is working, deleting is refused. What else is possible in an environment, and what is protected there, is described under [Working in a simulation environment](./environment/).
+Exactly one run is kept per simulation environment. Replaying again restores the opening state and replaces the previous result together with its course. To compare two periods side by side, create a second simulation environment; the [simulation comparison](#simulation-comparison) then shows both results. **Delete simulation** removes its run as well; while a replay is working, deleting is refused. What else is possible in an environment, and what is protected there, is described under [Working in a simulation environment](./environment/).
 {{% /callout %}}

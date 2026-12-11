@@ -1,6 +1,6 @@
 ---
 title: "Securities transaction"
-date: 2026-11-20T22:54:47+01:00
+date: 2026-12-10T22:54:47+01:00
 draft: false
 weight: 10
 archetype: "default"
@@ -63,7 +63,20 @@ Regardless of the booking approach, all transactions share certain properties. T
 - **Exchange rate**: See above "**Transaction statement with different base currency**".
 - **Account booking**: This is calculated and is also used to check the other entries.
 - **Gain** and **Gain %**: The gain of a sale is its proceeds less the cost of the units sold. Which purchases a sale consumes is decided by the [cost basis method]({{% relref "/reportportfolio/costbasismethod" %}}). The tooltip on the gain of a sale names the method applied, and with FIFO or LIFO the sale row can be expanded and shows under **Purchases consumed by this sale** the individual purchases with quantity and cost.
+- **Cumulative gain main currency**: The sum of all gains and losses up to and including this transaction, that is from sales, dividends and accrued interest. The column shows how the result of a security built up over time, see [Cumulative gain](#cumulative-gain).
 - **Forex gain main currency**: The contribution of this single transaction to the Forex gain of the position. A value is shown for every transaction, so for purchases, dividends and accrued interest as well. The individual amounts of a position add up to the Forex gain that appears for this instrument in the reports. For an instrument already denominated in the main currency the column stays empty. See [Forex gain]({{% ref "/reportportfolio#forex-gain" %}}).
+
+### Cumulative gain
+The column **Cumulative gain** appears in the expanded transactions of a security and carries the main currency in its header. GT adds up the gains and losses in the currency of the security and converts the sum into the main currency at today's exchange rate. In a report with a reporting date the exchange rate of that day applies. An example: a dividend of USD 100 and a later gain of USD 500 on a sale give first CHF 80 and then CHF 480 at today's USD/CHF exchange rate of 0.80.
+
+If you still hold the security, the list ends with the row **Sell hypothetical**. There the gain not yet realized is added, after deducting the [disposal costs]({{% ref "/reportportfolio#disposal-costs" %}}) if GT estimates them. Before the first transaction with a gain or loss the column stays empty, and likewise when the exchange rate is missing.
+
+{{% callout note %}}
+The column **Gain** in the main currency adds up to a different amount, because it converts each transaction at the exchange rate of its own day. What the movement of the exchange rate accounts for is shown in the column **Forex gain** and is not part of the cumulative gain.
+{{% /callout %}}
+
+### Showing and hiding columns
+In the expanded transactions of a security every column except **Date** can be hidden. Click into the transactions and choose **Turn on/off columns** in the **View** menu. GT saves your selection in the web browser. Not every report has the same columns, the **Cash account** for instance is missing in some; your selection therefore applies to all reports with the same columns. For [margin based transactions](marginbased/) all columns are always visible, and there is no cumulative gain.
 
 ## Import securities transaction as PDF
 Many trading platforms offer the executed transactions as a **PDF file**. These can be downloaded immediately or a few hours after the transaction has been executed. GT supports the import of such **PDF files**, whereby a PDF must be available for each transaction. It should be noted that such PDF files are processed on the **back-end**. The following flowchart provides information on how transactions are processed if they are available as PDF files. Further information on this topic can be found under [Import template group](../../basedata/imptranstemplate/) and [Transaction import](../../tenantportfolio/securityaccounts/transactionimport). 

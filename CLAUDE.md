@@ -50,7 +50,7 @@ Um den Text zu generieren, ist eine entsprechende Einstiegsklasse im Front- oder
 - "content/intro/dashboard" Frontend: DashboardComponent
 - "content/intro/dashboard/widgets" Frontend: DashboardSummaryComponent, HoldingMoversWidgetComponent, LastSessionsPerformanceWidgetComponent
 - "content/intro/dashboard/adminwidgets" Frontend: DashboardSummaryComponent
-- "content/algoalert/historicalrun" Frontend: AlgoSimulationRunComponent, AlgoSimulationRunTableComponent; Backend: AlgoHistoricalReplayService, AlgoReplayMetrics
+- "content/algoalert/historicalrun" Frontend: AlgoSimulationRunComponent, AlgoSimulationRunTableComponent, SimulationComparisonTableComponent; Backend: AlgoHistoricalReplayService, AlgoReplayMetrics, SimulationComparisonService
 - "content/algoalert/algo" Frontend: AlgoTopDataViewComponent, AlgoCreateFromPortfolioDynamicComponent, AlgoSimulationCreateDynamicComponent; Backend: SimulationTenantService, AlgoHistoricalValuationService
 - "content/admindata/taxdata" Frontend: TaxDataTreetableComponent
 - "content/admindata/securityoutsideactiverange" Frontend: SecurityOutsideActiveRangeComponent, SecurityOutsideActiveRangeTableComponent, SecurityOutsideActiveRangeDetailTableComponent, SecurityActiveToExtensionDialogComponent, SecurityOutsideActiveRangeNoticeDialogComponent; Backend: SecurityOutsideActiveRangeService, SecurityActiveToExtensionService, OutsideActiveRangeNoticeComposer

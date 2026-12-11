@@ -1,6 +1,6 @@
 ---
 title: "Alarme"
-date: 2026-12-07T12:00:00+01:00
+date: 2026-12-10T12:00:00+01:00
 draft: false
 weight: 30
 archetype: "default"
@@ -31,7 +31,7 @@ Für Wertpapiere stehen sechs Alarmarten zur Verfügung. Die Angaben in Klammern
 Dieselbe Alarmart darf auf einem Wertpapier mehrfach erfasst werden, beispielsweise zwei absolute Kursgrenzen mit unterschiedlichen Werten. Nur die Portfolio-Neugewichtung und der Mean-Reversion-Dip sind je Ebene einmalig.
 
 ## Alarm-Übersicht
-Die Übersicht der eigenständigen Alarme eines Mandanten öffnet sich mit dem Knoten **Regelbasierter Handel** im Navigationsbaum. Sie ist als Baumtabelle aufgebaut: Auf der obersten Ebene steht das Wertpapier, darunter als Kindknoten die erfassten Alarme mit ihrer Alarmart in der Spalte **Strategiename**. Alarme, die zu einer Portfoliobasierten Strategie gehören, erscheinen hier nicht; sie werden in der Baumtabelle ihrer Strategie verwaltet.
+Die Übersicht der eigenständigen Alarme eines Mandanten öffnet sich mit dem Knoten **Regelbasierter Handel** im Navigationsbaum und dort im Reiter **Alarme**; der zweite Reiter ist der [Simulationsvergleich](../historicalrun/#simulationsvergleich). Die Übersicht ist als Baumtabelle aufgebaut: Auf der obersten Ebene steht das Wertpapier, darunter als Kindknoten die erfassten Alarme mit ihrer Alarmart in der Spalte **Strategiename**. Alarme, die zu einer Portfoliobasierten Strategie gehören, erscheinen hier nicht; sie werden in der Baumtabelle ihrer Strategie verwaltet.
 
 Die Spalte **Alarme aktiviert** enthält auf der Zeile eines Alarms ein Kontrollkästchen; die Zeile des Wertpapiers hat keines. Eine Änderung wird sofort gespeichert. So lässt sich ein Alarm vorübergehend stilllegen, ohne die Konfiguration zu verlieren. Wird er wieder eingeschaltet, bestimmt GT einen neuen Ausgangswert, damit eine Bewegung während der Pause nicht als Kreuzung gemeldet wird.
 

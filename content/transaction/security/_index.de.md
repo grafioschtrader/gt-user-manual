@@ -1,6 +1,6 @@
 ---
 title: "Wertpapiertransaktion"
-date: 2026-11-20T22:54:47+01:00
+date: 2026-12-10T22:54:47+01:00
 draft: false
 weight: 10
 archetype: "default"
@@ -73,7 +73,20 @@ Unabhängig vom Buchungsansatz teilen alle Transaktionen bestimmte Eigenschaften
 - **Wechselkurs**: Siehe oben "**Transaktionsauszug mit unterschiedlicher Basiswährung**".
 - **Kontobuchung**: Diese wird berechnet und dient auch der Überprüfung der anderen Eingaben.
 - **Gewinn** und **Gewinn %**: Der Gewinn eines Verkaufs ist sein Erlös abzüglich des Einstands der verkauften Stücke. Welche Käufe ein Verkauf verbraucht, bestimmt die [Einstandswert-Methode]({{% relref "/reportportfolio/costbasismethod" %}}). Der Tooltip auf dem Gewinn eines Verkaufs nennt die angewendete Methode, und bei FIFO oder LIFO lässt sich die Verkaufszeile aufklappen und zeigt unter **Von diesem Verkauf verbrauchte Käufe** die einzelnen Käufe mit Anzahl und Einstand.
+- **Gewinn kumuliert Hauptwährung**: Die Summe aller Gewinne und Verluste bis und mit dieser Transaktion, also aus Verkäufen, Dividenden und Marchzinsen. Die Spalte zeigt, wie das Ergebnis eines Wertpapiers über die Zeit entstanden ist, siehe [Gewinn kumuliert](#gewinn-kumuliert).
 - **Währungsgewinn Hauptwährung**: Der Beitrag dieser einzelnen Transaktion zum Währungsgewinn der Position. Ein Wert wird für jede Transaktion ausgewiesen, also auch für Käufe, Dividenden und Marchzinsen. Die einzelnen Beträge einer Position ergeben zusammen den Währungsgewinn, der in den Berichten für dieses Instrument erscheint. Bei einem Instrument, das bereits in der Hauptwährung notiert, bleibt die Spalte leer. Siehe [Währungsgewinn]({{% ref "/reportportfolio#währungsgewinn" %}}).
+
+### Gewinn kumuliert
+Die Spalte **Gewinn kumuliert** erscheint in den aufgeklappten Transaktionen eines Wertpapiers und trägt in der Überschrift die Hauptwährung. GT zählt die Gewinne und Verluste in der Währung des Wertpapiers zusammen und rechnet die Summe mit dem heutigen Wechselkurs in die Hauptwährung um. In einem Bericht mit **Stichdatum** gilt der Wechselkurs dieses Tages. Ein Beispiel: Eine Dividende von USD 100 und ein späterer Verkaufsgewinn von USD 500 ergeben bei einem heutigen Wechselkurs USD/CHF von 0.80 zuerst CHF 80 und dann CHF 480.
+
+Halten Sie das Wertpapier noch, schliesst die Liste mit der Zeile **Verkauf hypothetisch** ab. Dort kommt der noch nicht realisierte Gewinn dazu, nach Abzug der [Veräusserungskosten]({{% ref "/reportportfolio#veräusserungskosten" %}}), falls GT diese schätzt. Vor der ersten Transaktion mit einem Gewinn oder Verlust bleibt die Spalte leer, ebenso wenn der Wechselkurs fehlt.
+
+{{% callout note %}}
+Die Spalte **Gewinn** in der Hauptwährung ergibt zusammengezählt einen anderen Betrag, weil sie jede Transaktion mit dem Wechselkurs ihres eigenen Tages umrechnet. Was die Bewegung des Wechselkurses ausmacht, steht in der Spalte **Währungsgewinn** und ist im kumulierten Gewinn nicht enthalten.
+{{% /callout %}}
+
+### Spalten ein- und ausblenden
+In den aufgeklappten Transaktionen eines Wertpapiers lassen sich alle Spalten ausser **Datum** ausblenden. Klicken Sie dazu in die Transaktionen und wählen Sie im Menü **Ansicht** den Eintrag **Spalten anzeigen**. GT speichert Ihre Auswahl im Webbrowser. Nicht jede Auswertung führt dieselben Spalten, das **Bankkonto** beispielsweise fehlt in einigen; Ihre Auswahl gilt deshalb jeweils für alle Auswertungen mit denselben Spalten. Bei [Margin basierten Transaktionen](marginbased/) sind immer alle Spalten sichtbar, und den kumulierten Gewinn gibt es dort nicht.
 
 ## Import von Wertpapiertransaktion als PDF 
 Viele Handelsplattformen bieten die ausgeführten Transaktionen als **PDF-Datei** an. Diese können sofort oder einige Stunden nach der Ausführung der Transaktion herunter geladen werden. GT unterstützt den Import solcher **PDF-Dateien**, wobei pro Transaktion ein PDF vorliegen muss. Es ist zu beachten, dass solche PDF-Dateien auf dem **Back-End** verarbeitet werden. Das folgende Flowchart gibt Hinweise bezüglich der Art der Verarbeitung von Transaktionen falls diese als PDF vorliegen. Weitere Hinweise zu diesem Thema finden Sie unter [Import Vorlagengruppe](../../basedata/imptranstemplate/) und [Transaktionsimport](../../tenantportfolio/securityaccounts/transactionimport).

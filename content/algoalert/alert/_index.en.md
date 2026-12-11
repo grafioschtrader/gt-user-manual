@@ -1,6 +1,6 @@
 ---
 title: "Alert"
-date: 2026-12-07T12:00:00+01:00
+date: 2026-12-10T12:00:00+01:00
 draft: false
 weight: 30
 archetype: "default"
@@ -31,7 +31,7 @@ Six alert types are available for securities. The letters in brackets after a fi
 The same alert type may be entered more than once on a security, for example two absolute price bounds with different values. Only the portfolio rebalancing and the Mean Reversion Dip are limited to one per level.
 
 ## Alert Overview
-The overview of the standalone alerts of a tenant opens with the node **Rule-based Trading** in the navigation tree. It is built as a tree table: the top level holds the security, below it as child nodes the alerts entered, with their alert type in the column **Strategy name**. Alerts that belong to a portfolio based strategy do not appear here; they are managed in the tree table of their strategy.
+The overview of the standalone alerts of a tenant opens with the node **Rule-based Trading** in the navigation tree, in the tab **Alerts**; the second tab is the [simulation comparison](../historicalrun/#simulation-comparison). The overview is built as a tree table: the top level holds the security, below it as child nodes the alerts entered, with their alert type in the column **Strategy name**. Alerts that belong to a portfolio based strategy do not appear here; they are managed in the tree table of their strategy.
 
 The column **Alerts enabled** contains a checkbox on the row of an alert; the row of the security has none. A change is saved immediately. An alert can thus be suspended temporarily without losing its configuration. When it is switched on again, GT establishes a new starting observation, so that a movement during the pause is not reported as a crossing.
 

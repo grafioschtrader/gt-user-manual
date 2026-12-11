@@ -1,6 +1,6 @@
 ---
 title: "Historische Wiederholung"
-date: 2026-11-24T18:00:00+01:00
+date: 2026-12-10T18:00:00+01:00
 draft: false
 weight: 15
 archetype: "default"
@@ -29,7 +29,7 @@ Eine Simulationsumgebung enthält keine eigene Kopie der Strategie, sondern verw
 
 Solange eine Wiederholung einer Umgebung läuft, lässt sich deren Strategie auch im Hauptmandanten nicht ändern. Eine Änderung mitten im Lauf würde nur noch für die verbleibenden Tage gelten, und das Ergebnis passte nicht mehr zu den festgehaltenen Einstellungen. Ändern Sie die Strategie deshalb vor oder nach einem Lauf.
 
-Ändern Sie die Strategie zwischen zwei Wiederholungen, liefert die zweite Wiederholung ein anderes Ergebnis, sobald die Änderung eine Entscheidung betrifft. Das neue Ergebnis ersetzt das bisherige. Um zwei Stände einer Strategie zu vergleichen, notieren Sie das erste Ergebnis, bevor Sie die Strategie ändern und erneut wiederholen.
+Ändern Sie die Strategie zwischen zwei Wiederholungen, liefert die zweite Wiederholung ein anderes Ergebnis, sobald die Änderung eine Entscheidung betrifft. Das neue Ergebnis ersetzt das bisherige. Um zwei Stände einer Strategie zu vergleichen, verwenden Sie zwei Simulationsumgebungen, siehe [Zwei Varianten vergleichen](#zwei-varianten-vergleichen).
 
 {{< mermaid >}}
 graph LR
@@ -104,6 +104,40 @@ Die Anzeige entspricht jener des Periodenertrags: die Gruppe **Benchmark-Verglei
 
 Der Vergleich wird bei jeder Anfrage aus der gespeicherten Equity-Kurve und den aktuellen Kursen neu berechnet. **Berechnet am** nennt den Zeitpunkt, denn nach einer Kurskorrektur oder einer anderen Standard-Benchmark kann eine spätere Berechnung abweichen. Hat die Wiederholung keinen abgeschlossenen Lauf, oder findet sich keine Benchmark, meldet der Reiter das.
 
+## Simulationsvergleich
+Der Reiter **Simulationsvergleich** stellt die Wiederholungen aller Simulationsumgebungen in einer Tabelle nebeneinander. Sie finden ihn neben dem Reiter **Alarme**, wenn Sie im Navigationsbaum auf **Regelbasierter Handel** klicken. In einer geöffneten Simulation gibt es ihn nicht, denn die Umgebungen gehören zum Hauptmandanten.
+
+Jede Zeile steht für eine Umgebung mit ihrer letzten Wiederholung; eine Umgebung, in der noch keine Wiederholung gestartet wurde, fehlt. Zu Beginn ist die Tabelle absteigend nach **Annualisierte Rendite** sortiert. Alle Spalten lassen sich sortieren und filtern. Kennzahlen gibt es nur für abgeschlossene Wiederholungen, deshalb steht der Filter der Spalte **Status** beim Öffnen auf **Abgeschlossen**. Löschen Sie diesen Filter, um auch laufende, abgebrochene und fehlgeschlagene Wiederholungen zu sehen.
+
+Die meisten Spalten entsprechen den Kennzahlen unter [Ergebnis](#ergebnis). Dazu kommen:
+
+| Spalte | Bedeutung |
+|---|---|
+| **Strategiehierarchie** | Die Strategie, zu der die Umgebung erstellt wurde. |
+| **Jahre** | Die Länge des Zeitraums vom **Eröffnungsdatum** bis zum **Enddatum**. |
+| **Endvermögen** | Das Vermögen am Enddatum in der Währung der Umgebung. |
+| **Calmar-Ratio** | Die annualisierte Rendite geteilt durch den maximalen Rückgang. Ein hoher Wert bedeutet viel Rendite für wenig Rückgang. Ist das Vermögen nie unter einen früheren Höchststand gefallen, bleibt die Spalte leer. |
+| **Trefferquote %** | Der Anteil der gewinnbringenden Geschäfte an allen gewinn- und verlustbringenden. |
+
+Klappen Sie eine Zeile auf, um zu sehen, wie ein Ergebnis zustande kam:
+- **Annahmen** nennt die beim Start gewählten Optionen und die **Initialisierungsart** der Umgebung.
+- **Ergebnis** enthält unter anderem die Werte **Anfangsvermögen**, **Investiertes Kapital** und **Gewinn**. Der Gewinn ist das Endvermögen abzüglich des investierten Kapitals.
+- **Erträge und Kosten** zeigt die Dividenden sowie den bezahlten Währungsaufschlag.
+- **Durchführung** hält fest, wann die Wiederholung lief und wie lange der Server dafür rechnete. Bei einer gestoppten Wiederholung steht hier auch der **Grund des Abbruchs**.
+- **Berechnungsannahmen** führt die Annahmen auf, unter denen gerechnet wurde, siehe den [folgenden Abschnitt](#berechnungsannahmen).
+
+### Zwei Varianten vergleichen
+Eine Umgebung behält nur ihre letzte Wiederholung. Für jede Variante einer Strategie brauchen Sie deshalb eine eigene Umgebung:
+1. Erstellen Sie zwei Umgebungen aus derselben Strategie, mit gleichem Eröffnungsdatum und gleicher Initialisierungsart. Geben Sie ihnen Namen, an denen Sie die Varianten erkennen.
+2. Starten Sie die Wiederholung der ersten Umgebung und warten Sie, bis sie abgeschlossen ist.
+3. Ändern Sie die Strategie in Ihrem Hauptmandanten.
+4. Starten Sie die Wiederholung der zweiten Umgebung mit demselben Enddatum und denselben Optionen.
+5. Vergleichen Sie die beiden Zeilen im Reiter **Simulationsvergleich**.
+
+{{% callout warning %}}
+Beide Umgebungen verweisen auf dieselbe Strategie. Wiederholen Sie die erste Umgebung später erneut, rechnet auch sie mit der geänderten Strategie, und ihr bisheriges Ergebnis geht verloren. Möchten Sie beide Varianten behalten, erfassen Sie zwei Portfoliobasierte Strategien.
+{{% /callout %}}
+
 ## Berechnungsannahmen
 Kennzahlen sind nur so aussagekräftig wie die Annahmen, unter denen sie entstanden sind. GT zeichnet diese deshalb mit jedem Lauf auf und führt sie beim Ergebnis auf.
 
@@ -174,5 +208,5 @@ Umgebucht werden kann nur, wenn ein Währungspaar in Richtung vom abgebenden zum
 Ausführungen einer Umschichtung tragen keine Zuordnung zu einer Strategie, da die Buchhaltung eine solche nur für Strategien der taktischen Handelsebene führt. Die zugehörige Strategie ist stattdessen im Verlauf ersichtlich. Wird ein Wertpapier gleichzeitig von einer Anlageklasse mit Zielgewichtung und von einer eigenen Strategie beansprucht, meldet die Strategie dieses Wertpapier als nicht entscheidbar. Ordnen Sie ein Wertpapier deshalb nur einer Anlageklasse zu.
 
 {{% callout style="info" title="Ergebnisse werden ersetzt" %}}
-Pro Simulationsumgebung wird genau ein Lauf aufbewahrt. Eine erneute Wiederholung stellt den Eröffnungszustand wieder her und ersetzt das bisherige Ergebnis samt Verlauf. Möchten Sie zwei Zeiträume nebeneinander betrachten, legen Sie eine zweite Simulationsumgebung an. **Simulation löschen** entfernt auch deren Lauf; solange eine Wiederholung arbeitet, ist das Löschen abgelehnt. Was in einer Umgebung sonst möglich ist und was darin geschützt ist, steht unter [In der Simulationsumgebung arbeiten](./environment/).
+Pro Simulationsumgebung wird genau ein Lauf aufbewahrt. Eine erneute Wiederholung stellt den Eröffnungszustand wieder her und ersetzt das bisherige Ergebnis samt Verlauf. Möchten Sie zwei Zeiträume nebeneinander betrachten, legen Sie eine zweite Simulationsumgebung an; der [Simulationsvergleich](#simulationsvergleich) zeigt dann beide Ergebnisse. **Simulation löschen** entfernt auch deren Lauf; solange eine Wiederholung arbeitet, ist das Löschen abgelehnt. Was in einer Umgebung sonst möglich ist und was darin geschützt ist, steht unter [In der Simulationsumgebung arbeiten](./environment/).
 {{% /callout %}}
