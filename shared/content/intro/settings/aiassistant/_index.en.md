@@ -1,6 +1,6 @@
 ---
 title: "AI assistants (MCP)"
-date: 2026-12-07T18:00:00+01:00
+date: 2026-12-10T18:00:00+01:00
 draft: false
 weight: 10
 archetype: "default"
@@ -11,7 +11,7 @@ The answers your assistant receives from {{< app >}} go to the provider of its l
 {{% /callout %}}
 ## What an assistant may do
 With the scope **Read** access is read-only. With the scope **Write** an assistant can additionally use the writing tools of the application{{% product gt %}}, which in {{< app short >}} means creating and deleting alerts{{% /product %}}. An assistant can never record, change or delete transactions. It always reaches your own tenant with all of its data, never a tenant you manage for someone else. The figures come from the same calculations as the reports of the user interface{{% product gt %}}, so amounts in the main currency match those in {{< app short >}}{{% /product %}}.
-The assistant decides by itself which query it needs for your question. {{% product gt %}}The following nine queries are available to it:
+The assistant decides by itself which query it needs for your question. {{% product gt %}}The following eleven queries are available to it:
 - It can list the portfolios with their security accounts and cash accounts.
 - It can query the values of all portfolios at a reference date, grouped by portfolio or by currency, as in the report {{% optref "/reportportfolio/portfolios" "Portfolios and Portfolio" %}}.
 - It can read the positions at a reference date with units, price, value, gain/loss and currency gain.
@@ -20,9 +20,13 @@ The assistant decides by itself which query it needs for your question. {{% prod
 - It can read the transactions in one instrument up to a reference date.
 - It can read the bookings of one cash account in one calendar year.
 - It can search for securities and currency pairs that exist in {{< app short >}}.
-- It can list the alerts it is able to create, including those you created in the user interface.{{% /product %}}
+- It can list the alerts it is able to create, including those you created in the user interface.
+- It can search this user manual and the instructions for installation and operation for an answer.
+- It can read a page it found in full.{{% /product %}}
 To protect your data and the instance, the queries are limited. A user can make at most 10 queries per minute and 100 per hour, plus a daily limit that the administrator sets as **MCP tool calls** under [Limit information class]({{% relref "/admindata/entitylimit" %}}) (500 by default). Computationally intensive reports do not run simultaneously for the same user. When a limit is reached, the assistant receives a message telling it when it can try again.
 {{% product gt %}}
+## Questions about GT itself
+You can also ask the assistant how something works in {{< app short >}}, such as "How do I record a spin-off?" or "What does the currency gain mean?". It looks for the answer in this user manual and in the instructions for installation and operation, and names the page it relies on. If it does not do so on its own, ask it to look it up in the help of {{< app short >}}. The manual always describes the newest version; if your instance runs an older one, a function described may still be missing.
 ## Alerts through an assistant
 With the scope **Write** an assistant can create three kinds of alerts for you, each for one security. A **price alert** reports when the last price breaks through a lower bound downwards or an upper bound upwards, for example "Let me know when Nestlé falls below 80 francs". The bounds apply in the currency of the security; if you name a different currency, the assistant looks for the matching listing or asks. A **position alert** reports when your open position in a security is a certain percentage in profit or in loss, for example "Let me know when my position in Roche is 10 percent up". It measures the unrealized gain against the remaining cost basis across all portfolios, without dividends. A **price change alert** reports when the price rises or falls by a percentage against the close a number of calendar days ago, for example "Let me know when Novartis gains or loses 10 percent within one day". Percentages are whole numbers.
 An alert created this way is an ordinary {{< app short >}} alert. You find it among the {{% optref "/algoalert/alert" "alerts" %}} and can change or delete it there. You are notified the same ways as for any other alert; when creating it, the assistant tells you whether a message will arrive. Unless you ask otherwise, an alert reports only once and then switches itself off. If you tell the assistant you want to be informed on every event, it reports at most once per day and direction. If you ask for an alert that already exists, the assistant does not create a second one but names the existing one; if it is switched off, it switches it back on only at your request. A different bound results in an additional alert. To change an alert, the assistant deletes it and creates it anew.
@@ -73,4 +77,4 @@ Such a connector accesses your {{< app short >}} instance from the provider's se
 - Access tokens and authorized applications are not included in the [export of personal data]({{% relref "/intro/settings" %}}). They are deleted together with your user account.
 - When the administrator closes the MCP server, every token is refused immediately and no new tokens can be created. You can still view and revoke existing tokens.
 ## For administrators
-{{% product gt %}}The MCP server is part of every installation but is closed after installation. You open it in the [global settings]({{% relref "/admindata/globalsettings" %}}) with **gt.mcp.use** = `1`; with `0` you close it again.{{% /product %}} Under **g.public.base.url** you enter the public HTTPS address of the instance, for example `https://gt.example.org`. {{< app short >}} derives the endpoint in the dialog and all addresses of the OAuth sign-in from it. With the value `none` only personal access tokens work. Both settings take effect without a restart; users see the menu item after their next sign-in.
+{{% product gt %}}The MCP server is part of every installation but is closed after installation. You open it in the [global settings]({{% relref "/admindata/globalsettings" %}}) with **gt.mcp.use** = `1`; with `0` you close it again. For questions about {{< app short >}} itself the instance loads the manual from `grafioschtrader.github.io`, and only when an assistant asks for it. It needs direct access over HTTPS for this; a proxy is not supported. If you do not want to offer these queries, set the property `gt.mcp.help.index.url` in the file `application-production.properties` to an empty value and restart {{< app short >}}.{{% /product %}} Under **g.public.base.url** you enter the public HTTPS address of the instance, for example `https://gt.example.org`. {{< app short >}} derives the endpoint in the dialog and all addresses of the OAuth sign-in from it. With the value `none` only personal access tokens work. Both settings take effect without a restart; users see the menu item after their next sign-in.
