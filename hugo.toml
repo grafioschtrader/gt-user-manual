@@ -8,7 +8,14 @@ defaultContentLanguageInSubdir= true
 disableLanguages = ["fr"]
 
 [outputs]
-    home = [ 'html', 'rss']
+    home = [ 'html', 'rss', 'helpindex']
+
+# helpindex.json per language: the manual as one file for the MCP server of Grafioschtrader (README.md).
+[outputFormats.helpindex]
+    mediaType = 'application/json'
+    baseName = 'helpindex'
+    isPlainText = true
+    notAlternative = true
 
 [params]
    showVisitedLinks = false

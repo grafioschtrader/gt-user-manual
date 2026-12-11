@@ -7,6 +7,9 @@ on:
       - master
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  # Once a week, so that changes of the wiki reach helpindex.json without a change of the manual
+  schedule:
+    - cron: '17 3 * * 1'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -46,6 +49,8 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Fetch the wiki for helpindex.json
+        run: git clone --depth 1 https://github.com/grafioschtrader/grafioschtrader.wiki.git wiki
       - name: Build with Hugo
         env:
           # For maximum backward compatibility with Hugo modules

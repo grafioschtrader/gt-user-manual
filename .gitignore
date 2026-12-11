@@ -9,6 +9,9 @@
 /public/
 /resources/_gen/
 
+# Clone of the Grafioschtrader wiki for helpindex.json, made by the deployment workflow
+/wiki/
+
 # Executable may be added to repository
 hugo.exe
 hugo.darwin
