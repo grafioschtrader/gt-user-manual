@@ -1,6 +1,6 @@
 ---
 title: "Bedienelemte, Webspeicher und Eigenschaften"
-date: 2026-11-19T12:00:00+01:00
+date: 2026-12-10T12:00:00+01:00
 draft: false
 weight: 5
 archetype: "default"
@@ -33,7 +33,7 @@ Bei vielen Tabellen können Sie die Sichtbarkeit einzelner Spalten individuell s
 Bei vielen Tabellen bleibt die **Kopfzeile** beim vertikalen Blättern stehen, damit die Spaltenüberschriften auch bei langen Listen sichtbar sind. Einige breite Tabellen, beispielsweise jene der **Watchlist** und des **Stapelverarbeitungs Monitors**, erlauben zusätzlich das Fixieren von Spalten am linken Rand. Die Anzahl stellen Sie im Dialog **Spalten anzeigen** mit dem Schieberegler **Links fixierte Spalten** ein. Beim horizontalen Blättern bleibt so beispielsweise der Name des Instruments stehen, während die Kennzahlen rechts davon vorbeiziehen. Auch diese Einstellung wird im lokalen Speicher des Webbrowsers abgelegt.
 
 ## Kompakte Darstellung der Daten
-Viele moderne Webanwendungen, insbesondere SaaS-Angebote, setzen auf grosszügige Abstände, grosse Kacheln und wenige Zahlen pro Bildschirm. Das wirkt auf den ersten Blick ansprechender. {{< app short >}} vermittelt dagegen eher den Eindruck einer Buchhaltungssoftware. Dahinter steht der Grundsatz **Zweckmässigkeit vor Schönheit**: Wer ein Vermögen verwaltet, eine Steuererklärung ausfüllt oder Kursdaten prüft, will möglichst viele Informationen gleichzeitig sehen und vergleichen, ohne ständig die Seite zu wechseln. Dazu passt auch, dass {{< app short >}} möglichst viele Daten allen Benutzerrollen zeigt, siehe [Sichtbarkeit im Benutzerinterface]({{% relref "/intro/userrights" %}}#sichtbarkeit-im-benutzerinterface).
+Viele moderne Webanwendungen, insbesondere SaaS-Angebote, setzen auf grosszügige Abstände, grosse Kacheln und wenige Zahlen pro Bildschirm. Das wirkt auf den ersten Blick ansprechender. {{< app short >}} vermittelt dagegen eher den Eindruck einer Buchhaltungssoftware. Dahinter steht der Grundsatz **Zweckmässigkeit vor Schönheit**: Wer mit vielen Daten arbeitet, will möglichst viele Informationen gleichzeitig sehen und vergleichen, ohne ständig die Seite zu wechseln. Dazu passt auch, dass {{< app short >}} möglichst viele Daten allen Benutzerrollen zeigt, siehe [Sichtbarkeit im Benutzerinterface]({{% relref "/intro/userrights" %}}#sichtbarkeit-im-benutzerinterface).
 
 Eine kompakte Darstellung bringt mehr Zeilen und Spalten auf den Bildschirm. Zahlen stehen in Tabellen untereinander und lassen sich dadurch direkt vergleichen. Die oben beschriebenen Bedienelemente unterstützen dies:
 - Die **expandierende Tabellenzeile** zeigt Detailangaben direkt unterhalb der Zeile an. Sie müssen die aktuelle Ansicht nicht verlassen und verlieren damit weder Ihre Sortierung noch Ihre Filter oder die Position in der Liste.
@@ -45,8 +45,14 @@ Eine kompakte Darstellung bringt mehr Zeilen und Spalten auf den Bildschirm. Zah
 - Die Erfassung in **Modal-Dialogen** lässt die aktuelle Ansicht im Hintergrund bestehen. Nach dem Speichern sind Sie wieder genau dort, wo Sie waren.
 
 {{% product gt %}}
-Ein ausgeprägtes Beispiel ist die Auswertung {{% optref "/reportportfolio/dividends" "Dividende/Zins" %}}. Dort ist die Expandierung sogar dreistufig: Die Jahreszeile öffnet die Wertpapiere und Bankkontos dieses Jahres, und eine Wertpapier- oder Kontozeile öffnet wiederum die einzelnen Transaktionen. Beim Ausfüllen der Steuererklärung ist es sehr praktisch, zu einer Position auch die zugrundeliegenden Transaktionen einzusehen und gleichzeitig das vergangene Steuerjahr aufgeklappt zu lassen, um es zum Vergleich daneben zu haben. Alles dies geschieht, ohne diesen Reiter zu verlassen, und die Transaktionen lassen sich sogar direkt aus der Expandierung heraus bearbeiten.
+### Kompakte Darstellung in Grafioschtrader
+Wer ein Vermögen verwaltet, eine Steuererklärung ausfüllt oder Kursdaten prüft, profitiert besonders von der kompakten Darstellung. Ein ausgeprägtes Beispiel ist die Auswertung {{% optref "/reportportfolio/dividends" "Dividende/Zins" %}}. Dort ist die Expandierung sogar dreistufig: Die Jahreszeile öffnet die Wertpapiere und Bankkontos dieses Jahres, und eine Wertpapier- oder Kontozeile öffnet wiederum die einzelnen Transaktionen. Beim Ausfüllen der Steuererklärung ist es sehr praktisch, zu einer Position auch die zugrundeliegenden Transaktionen einzusehen und gleichzeitig das vergangene Steuerjahr aufgeklappt zu lassen, um es zum Vergleich daneben zu haben. Alles dies geschieht, ohne diesen Reiter zu verlassen, und die Transaktionen lassen sich sogar direkt aus der Expandierung heraus bearbeiten.
+
+Das folgende Video erläutert, warum Grafioschtrader so aufgebaut ist:
 {{% /product %}}
+{{< product gt >}}
+{{< youtube WPepZBrXFzY >}}
+{{< /product >}}
 
 ## Eigenschaften
 Einige Informationsklassen haben die allgemeine Eigenschaft **Bemerkung**, sie dient der Aufnahme einer Notiz. Im weiteren wird diese Eigenschaft in dieser Dokumentation nicht weiter erwähnt.

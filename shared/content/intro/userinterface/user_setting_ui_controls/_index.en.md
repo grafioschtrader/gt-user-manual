@@ -1,6 +1,6 @@
 ---
 title: "Web Storage, Controls and properties"
-date: 2026-11-19T12:00:00+01:00
+date: 2026-12-10T12:00:00+01:00
 draft: false
 weight: 5
 archetype: "default"
@@ -33,7 +33,7 @@ For many tables, you can individually control the visibility of individual colum
 In many tables the **header row** stays in place when you scroll vertically, so the column headings remain visible even in long lists. Some wide tables, for example those of the **watchlist** and the **batch processing monitor**, additionally allow columns to be fixed at the left edge. You set the number in the **Show columns** dialog with the slider **Columns fixed on the left**. When scrolling horizontally, the name of the instrument, for example, stays in place while the key figures to its right move past. This setting is also kept in the local storage of the web browser.
 
 ## Compact presentation of the data
-Many modern web applications, especially SaaS offerings, rely on generous spacing, large tiles and few figures per screen. At first glance this looks more appealing. {{< app short >}}, on the other hand, rather gives the impression of accounting software. Behind this lies the principle of **usefulness before beauty**: anyone who manages assets, fills in a tax return or checks price data wants to see and compare as much information as possible at the same time, without constantly changing pages. This fits with {{< app short >}} showing as much data as possible to all user roles, see [Visibility in the user interface]({{% relref "/intro/userrights" %}}#visibility-in-the-user-interface).
+Many modern web applications, especially SaaS offerings, rely on generous spacing, large tiles and few figures per screen. At first glance this looks more appealing. {{< app short >}}, on the other hand, rather gives the impression of accounting software. Behind this lies the principle of **usefulness before beauty**: anyone who works with a lot of data wants to see and compare as much information as possible at the same time, without constantly changing pages. This fits with {{< app short >}} showing as much data as possible to all user roles, see [Visibility in the user interface]({{% relref "/intro/userrights" %}}#visibility-in-the-user-interface).
 
 A compact presentation puts more rows and columns on the screen. Figures are lined up in tables and can therefore be compared directly. The controls described above support this:
 - The **expanding table row** shows details directly below the row. You do not have to leave the current view and therefore lose neither your sorting, your filters nor your position in the list.
@@ -45,8 +45,14 @@ A compact presentation puts more rows and columns on the screen. Figures are lin
 - Entering data in **modal dialogs** leaves the current view in place in the background. After saving you are back exactly where you were.
 
 {{% product gt %}}
-A pronounced example is the {{% optref "/reportportfolio/dividends" "Dividends/Interest" %}} report. There the expansion even has three levels: the year row opens the securities and bank accounts of that year, and a security or account row in turn opens the individual transactions. When filling in a tax return it is very practical to see the underlying transactions of a position while keeping the previous tax year expanded for comparison. All this happens without leaving this tab, and the transactions can even be edited directly from the expansion.
+### Compact presentation in Grafioschtrader
+Anyone who manages assets, fills in a tax return or checks price data benefits particularly from the compact presentation. A pronounced example is the {{% optref "/reportportfolio/dividends" "Dividends/Interest" %}} report. There the expansion even has three levels: the year row opens the securities and bank accounts of that year, and a security or account row in turn opens the individual transactions. When filling in a tax return it is very practical to see the underlying transactions of a position while keeping the previous tax year expanded for comparison. All this happens without leaving this tab, and the transactions can even be edited directly from the expansion.
+
+The following video explains why Grafioschtrader is designed this way. Unfortunately only in German:
 {{% /product %}}
+{{< product gt >}}
+{{< youtube WPepZBrXFzY >}}
+{{< /product >}}
 
 ## Properties
 Some information classes have the general property **Comment**, which is used to add a note. This property is not mentioned further in this documentation.
