@@ -1,12 +1,12 @@
 ---
 title: "Abspaltung"
-date: 2026-12-01T12:00:00+01:00
-lastmod: 2026-12-01T12:00:00+01:00
+date: 2026-12-10T12:00:00+01:00
+lastmod: 2026-12-10T12:00:00+01:00
 draft: false
 weight: 10
 archetype: "default"
 ---
-Bei einer Abspaltung erhalten die Aktionäre des Mutterunternehmens Anteile an einem oder mehreren neuen Unternehmen. Die Stückzahl des Mutterwertpapiers bleibt gleich. Ein Teil seines Einstands geht auf die abgespaltenen Wertpapiere über, in GT **Zielwertpapiere** genannt.
+Bei einer Abspaltung (Spin-off) erhalten die Aktionäre des Mutterunternehmens Anteile an einem oder mehreren neuen Unternehmen. Die Stückzahl des Mutterwertpapiers bleibt gleich. Ein Teil seines Einstands geht auf die abgespaltenen Wertpapiere über, in GT **Zielwertpapiere** genannt.
 
 Das folgende Diagramm zeigt die Aufgaben von Administrator und Benutzer, von der Erfassung der Abspaltung bis zur Anwendung auf die eigenen Depots:
 
