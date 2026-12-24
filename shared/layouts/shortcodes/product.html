@@ -1,0 +1,3 @@
+{{- /* {{% product gt %}}...{{% /product %}} renders its content only in the manual whose params.product is listed;
+     several products as one quoted, comma-separated argument: {{% product "gt,gl" %}}. */ -}}
+{{- if in (split (.Get 0) ",") site.Params.product }}{{ .Inner }}{{ end -}}

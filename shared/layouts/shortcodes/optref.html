@@ -1,0 +1,6 @@
+{{- /* {{% optref "/path#anchor" "text" %}}: a Markdown link where the page exists in this manual, the plain text
+     elsewhere. Always called with the percent form: the output is Markdown, so it also survives inside a
+     {{% product %}} passage, where raw HTML would be dropped. */ -}}
+{{- $parts := split (.Get 0) "#" }}
+{{- $anchor := "" }}{{ if gt (len $parts) 1 }}{{ $anchor = printf "#%s" (index $parts 1) }}{{ end }}
+{{- with site.GetPage (index $parts 0) }}[{{ $.Get 1 }}]({{ .RelPermalink }}{{ $anchor }}){{ else }}{{ .Get 1 }}{{ end -}}

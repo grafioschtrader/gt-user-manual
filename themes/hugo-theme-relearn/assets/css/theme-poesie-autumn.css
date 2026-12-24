@@ -1,0 +1,12 @@
+@import 'theme-pastel-autumn.css';
+@import 'effect-menu-marked.css';
+@import 'effect-corner-glowing.css';
+@import 'effect-divider-ornamented.css';
+@import 'effect-callout-light.css';
+@import 'effect-poesie-autumn.css';
+
+:root {
+  /* poesie-autumn */
+  --CORNER-GLOWING-color: rgba( 198, 139, 83, 1 ); /* color of the glow in the upper end corner */
+  --DIVIDER-ORNAMENTED-content: '\2766'; /* ornament in the middle of dividers, the floral heart */
+}

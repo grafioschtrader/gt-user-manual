@@ -1,0 +1,12 @@
+@import 'theme-pastel-summer.css';
+@import 'effect-menu-marked.css';
+@import 'effect-corner-glowing.css';
+@import 'effect-divider-ornamented.css';
+@import 'effect-callout-light.css';
+@import 'effect-poesie-summer.css';
+
+:root {
+  /* poesie-summer */
+  --CORNER-GLOWING-color: rgba( 200, 172, 101, 1 ); /* color of the glow in the upper end corner */
+  --DIVIDER-ORNAMENTED-content: '\263C'; /* ornament in the middle of dividers, the sun with rays, which has no emoji form */
+}

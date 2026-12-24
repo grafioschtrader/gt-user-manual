@@ -1,0 +1,1155 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1d793bdb-0dba-53d4-87b9-ccef4ac56e99",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-13T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "relearn-sbom",
+          "description": "Generated from docs/data/relearn/thirdparty.toml by the Relearn infra repository"
+        }
+      ]
+    },
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:github/mcshelby/hugo-theme-relearn@9.6.0",
+      "name": "hugo-theme-relearn",
+      "version": "9.6.0",
+      "description": "A theme for Hugo designed for documentation",
+      "authors": [
+        {
+          "name": "Sören Weber"
+        }
+      ],
+      "purl": "pkg:github/mcshelby/hugo-theme-relearn@9.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://mcshelby.github.io/hugo-theme-relearn"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/McShelby/hugo-theme-relearn"
+        },
+        {
+          "type": "license",
+          "url": "https://github.com/McShelby/hugo-theme-relearn/blob/main/LICENSE"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/pixabay/javascript-autocomplete@1.0.4",
+      "name": "autoComplete",
+      "version": "1.0.4",
+      "description": "A lightweight and powerful vanilla JavaScript completion suggester",
+      "purl": "pkg:github/pixabay/javascript-autocomplete@1.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2014 Simon Steinberger / Pixabay",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Pixabay/JavaScript-autoComplete"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "library",
+            "name": "autoComplete",
+            "version": "1.0.4",
+            "purl": "pkg:github/pixabay/javascript-autocomplete@1.0.4"
+          }
+        ],
+        "patches": [
+          {
+            "type": "unofficial"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "Upstream is unmaintained. Carries fixes for theme issues #155, #387, #452, #1258 and #1304, listed in the file header. Upstream publishes no npm package - the two under its name are a fork and a republish by others - so the purl names its GitHub tag."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "2743f902f2b0966b7cc686117acb9cb2d1fac0f0ef68900cd76e2b1dbd85026c"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/auto-complete"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/auto-complete"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-color@3.1.1",
+      "name": "d3-color",
+      "version": "3.1.1",
+      "description": "Color spaces! RGB, HSL, Cubehelix, CIELAB, and more",
+      "purl": "pkg:npm/d3-color@3.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2022 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41ebabc615acf63e5af87a1d565f16c3ce73f00c1394772a624780f7c6c7244b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-color"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-color.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-dispatch@3.0.2",
+      "name": "d3-dispatch",
+      "version": "3.0.2",
+      "description": "Register named callbacks and call them with arguments",
+      "purl": "pkg:npm/d3-dispatch@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5afe071dad74c14cd580f540c9ec85b0755eed78b7f9ed3e9f63b989fc41aa4b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-dispatch"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-dispatch.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-drag@3.0.1",
+      "name": "d3-drag",
+      "version": "3.0.1",
+      "description": "Drag and drop SVG, HTML or Canvas using mouse or touch input",
+      "purl": "pkg:npm/d3-drag@3.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da7f489ebae8418e53759d2df5e9327eb9bedcdb4aa93feb065beda31f085232"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-drag"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-drag.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-ease@3.0.2",
+      "name": "d3-ease",
+      "version": "3.0.2",
+      "description": "Easing functions for smooth animation",
+      "purl": "pkg:npm/d3-ease@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock, 2001 Robert Penner",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c6cf6a8e676624967a8d193ccea2cca605b63d33d922b2e11205e4b331ec478"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-ease"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-ease.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-interpolate@3.0.2",
+      "name": "d3-interpolate",
+      "version": "3.0.2",
+      "description": "Interpolate numbers, colors, strings, arrays, objects, whatever",
+      "purl": "pkg:npm/d3-interpolate@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09b66887d084b49bf14c93867522e366ce846bee53b9f632c1c3a5e2b00f891a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-interpolate"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-interpolate.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-selection@3.0.1",
+      "name": "d3-selection",
+      "version": "3.0.1",
+      "description": "Transform the DOM by selecting elements and joining to data",
+      "purl": "pkg:npm/d3-selection@3.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1dcd563b613b841dbe5a536df5289b0ac64c233a21bc1e954651cbe2a4809877"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-selection"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-selection.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-timer@3.0.2",
+      "name": "d3-timer",
+      "version": "3.0.2",
+      "description": "An efficient queue for managing thousands of concurrent animations",
+      "purl": "pkg:npm/d3-timer@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6b80ed73b21d01658db60d1c04adb88adc70f885346ae07d59ed69ba0348849"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-timer"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-timer.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-transition@3.0.2",
+      "name": "d3-transition",
+      "version": "3.0.2",
+      "description": "Animated transitions for D3 selections",
+      "purl": "pkg:npm/d3-transition@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85f3b76042e41fa517fb03e931d62ea5c7066a435d55ac605288cc6675f2a250"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-transition"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-transition.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/d3-zoom@3.0.1",
+      "name": "d3-zoom",
+      "version": "3.0.1",
+      "description": "Pan and zoom SVG, HTML or Canvas using mouse or touch input",
+      "purl": "pkg:npm/d3-zoom@3.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010-2021 Mike Bostock",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5fcc9d4b4c14da3de574a0638c938ccfb8771a97e1b666be2d327170e7cdbdc3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/d3/d3-zoom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "The only d3 package the theme calls directly. The rest are vendored because this one needs them, directly or through one another. The `requires` of each package follow its own package.json, peer dependencies included."
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/d3/d3-zoom.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40fortawesome/fontawesome-free@7.3.1",
+      "name": "Font Awesome Free",
+      "version": "7.3.1",
+      "description": "The internet's icon library and toolkit",
+      "purl": "pkg:npm/%40fortawesome/fontawesome-free@7.3.1",
+      "licenses": [
+        {
+          "expression": "MIT AND CC-BY-4.0 AND OFL-1.1"
+        }
+      ],
+      "copyright": "Copyright Fonticons, Inc.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://fontawesome.com"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/FortAwesome/Font-Awesome"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "Tri-licensed by file kind, as the banner in css/all.min.css states: the icon designs are CC-BY-4.0, the webfonts OFL-1.1, the CSS MIT. The expression covers all three without saying which file is which."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "d656b6c745721f6837ed71504ccf76b3add8bb78a0fcd2ac207b07753a4b5d85"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/fonts/fontawesome"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/googlefonts/great-vibes@v1.103",
+      "name": "Great Vibes",
+      "version": "1.103",
+      "description": "A beautifully flowing script with casual uppercase forms",
+      "purl": "pkg:github/googlefonts/great-vibes@v1.103",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "copyright": "Copyright 2010 The Great Vibes Pro Project Authors",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://fonts.google.com/specimen/Great+Vibes"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/googlefonts/great-vibes"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "Unicode-range subsets from Google Fonts, used by the tome variants. Every file carries the same version in its `head` and `name` tables, which is where `version` comes from."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "01b38f89d25570aeb051c355c59ad441138be1636d21815d0b7e6797d222f4d6"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/fonts/greatvibes"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/js-yaml@5.6.0",
+      "name": "js-yaml",
+      "version": "5.6.0",
+      "description": "JavaScript YAML parser and dumper",
+      "purl": "pkg:npm/js-yaml@5.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (C) 2011-2015 by Vitaly Puzrin",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/nodeca/js-yaml"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:treehash",
+          "value": "4328ff7c510fc728d6e20d0c6f6e937bf7fa3963895111c22bea2c2b0e26d6a9"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/js-yaml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/katex@0.18.4",
+      "name": "KaTeX",
+      "version": "0.18.4",
+      "description": "Fast math typesetting for the web",
+      "purl": "pkg:npm/katex@0.18.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2013-2020 Khan Academy and other contributors",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://katex.org"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/KaTeX/KaTeX"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "Only the stylesheet and its woff2 fonts; the formulae are rendered by the KaTeX that Hugo embeds for `transform.ToMath`, and the version follows that one. The stylesheet also names woff and ttf fonts, which a browser never asks for while it reads woff2."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "651975c60193ddc25af507e50e14cfa572243fbe45fb49986c3f5cb9b1ddf1eb"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/fonts/katex"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lunr@2.3.9",
+      "name": "Lunr",
+      "version": "2.3.9",
+      "description": "Enables a great search experience without the need for external, server-side, search services",
+      "purl": "pkg:npm/lunr@2.3.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (C) 2020 Oliver Nightingale",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75e90b6cec204a54a07060b42ec82f3816430c63ffd689d1e9771f469dc493dd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://lunrjs.com"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/olivernn/lunr.js"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:path",
+          "value": "assets/js/lunr/lunr.min.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lunr-languages@1.24.0",
+      "name": "Lunr Languages",
+      "version": "1.24.0",
+      "purl": "pkg:npm/lunr-languages@1.24.0",
+      "licenses": [
+        {
+          "expression": "MPL-1.1 AND BSD-3-Clause AND LGPL-3.0-only AND MIT AND ISC"
+        }
+      ],
+      "copyright": "Copyright (C) 2014 Mihai Valentin",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/MihaiValentin/lunr-languages"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "Licensed by file, which the expression covers without saying which file is which: the language files are MPL-1.1, except for the Persian stemmer of Snowball compiled into `lunr.fa.min.js` under BSD-3-Clause, `tinyseg.js` is TinySegmenter for Japanese under BSD-3-Clause, and `wordcut.js` is a browserify bundle of wordcut for Thai under LGPL-3.0 with underscore, glob and Node shims under MIT and ISC compiled in. Lunr itself is a component of its own, vendored into the same directory."
+        },
+        {
+          "name": "relearn:bundled",
+          "value": "true"
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "c52289de99832cfcaf66bdfb40524eed8bf877f601aecfdb2ffa139282d2d4dc"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/lunr"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/mermaid@12.4.1",
+      "name": "Mermaid",
+      "version": "12.4.1",
+      "description": "Generation of diagram and flowchart from text in a similar manner as markdown",
+      "purl": "pkg:npm/mermaid@12.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2014 - 2024 Knut Sveidqvist",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://mermaid.js.org"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/mermaid-js/mermaid"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "An esbuild bundle with its own dependency tree compiled in, which is not enumerated: a hand-kept inventory of a bundle cannot be verified and would go stale unnoticed. The version is the one recorded at vendoring time - the file itself carries several conflicting ones."
+        },
+        {
+          "name": "relearn:bundled",
+          "value": "true"
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "688e4e967393cedeaaa0eb7b215b24dd692e842c8a3ee7c4ed55042487f5324d"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/mermaid"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40orama/orama@3.0.8",
+      "name": "Orama",
+      "version": "3.0.8",
+      "description": "A high performance full-text and vector search engine with zero dependencies",
+      "purl": "pkg:npm/%40orama/orama@3.0.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright (c) 2023-present Michele Riva",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://orama.com"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/oramasearch/orama"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "library",
+            "name": "Orama",
+            "version": "3.0.8",
+            "purl": "pkg:npm/%40orama/orama@3.0.8"
+          }
+        ],
+        "patches": [
+          {
+            "type": "unofficial"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "The jsDelivr ESM build, with import specifiers rewritten for local hosting. The rewrites are listed in the header of orama.js. A vulnerability match against the upstream coordinate should account for the copy not being pristine."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "1eebd45e973a107611a35d9b615ca204df44927fdcc58b6e9e2db57d866d94bf"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/orama"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40orama/plugin-pt15@3.0.8",
+      "name": "Orama Plugin PT15",
+      "version": "3.0.8",
+      "purl": "pkg:npm/%40orama/plugin-pt15@3.0.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2024 OramaSearch Inc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a6cea0f770d36ca61a3a16cd258e95c97d557818ae56538499a8d7e2b7a38538"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://docs.orama.com/docs/orama-js/plugins/plugin-pt15"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/oramasearch/orama"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "library",
+            "name": "Orama Plugin PT15",
+            "version": "3.0.8",
+            "purl": "pkg:npm/%40orama/plugin-pt15@3.0.8"
+          }
+        ],
+        "patches": [
+          {
+            "type": "unofficial"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "A package of its own, vendored into the Orama directory. Its import specifiers carry the same rewrite as Orama, listed in the header of orama.js."
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/orama/plugin-pt15.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40orama/plugin-qps@3.0.8",
+      "name": "Orama Plugin QPS",
+      "version": "3.0.8",
+      "purl": "pkg:npm/%40orama/plugin-qps@3.0.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2024 OramaSearch Inc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a99d28fcb55979b30d78dc29d1a376d2f46d8318a2dd2141448eadb9e0a3b07"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://docs.orama.com/docs/orama-js/plugins/plugin-qps"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/oramasearch/orama"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "library",
+            "name": "Orama Plugin QPS",
+            "version": "3.0.8",
+            "purl": "pkg:npm/%40orama/plugin-qps@3.0.8"
+          }
+        ],
+        "patches": [
+          {
+            "type": "unofficial"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "A package of its own, vendored into the Orama directory. Its import specifiers carry the same rewrite as Orama, listed in the header of orama.js."
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/orama/plugin-qps.js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "relearn:poesieland-seasons",
+      "name": "Poesieland Seasons",
+      "description": "Seasonal variant effects by [postb99](https://github.com/postb99) and [Xarkam](https://github.com/Xarkam)",
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "copyright": "Copyright postb99 and Xarkam",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/poesieland/poesieland.github.io"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "library",
+            "name": "Poesieland Seasons"
+          }
+        ],
+        "patches": [
+          {
+            "type": "unofficial"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "The images of the season effects, drawn for the Poesieland site and reworked for the theme, or redrawn for it after screenshots of the site. Upstream has no releases, so no version and no purl."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "22a12f41b476c25e57642334112152c15e278c030bf4783ccf8a6f02fb3a50e2"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/poesie-autumn"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/poesie-halloween"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/poesie-spring"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/poesie-summer"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/poesie-winter"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/season-winter"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/googlefonts/roboto-flex@3.200",
+      "name": "Roboto Flex",
+      "version": "3.200",
+      "description": "Google's most popular font gets customizable",
+      "purl": "pkg:github/googlefonts/roboto-flex@3.200",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "copyright": "Copyright 2017 The Roboto Flex Project Authors",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/googlefonts/roboto-flex"
+        }
+      ],
+      "pedigree": {
+        "ancestors": [
+          {
+            "type": "library",
+            "name": "Roboto Flex",
+            "version": "3.200",
+            "purl": "pkg:github/googlefonts/roboto-flex@3.200"
+          }
+        ],
+        "patches": [
+          {
+            "type": "unofficial"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "Unicode-range subsets from Google Fonts, beside the full variable font converted from the upstream TTF. Every file carries the same version in its `name` table, which is where `version` comes from - the serial in the Google Fonts download path numbers their packaging rather than the font. The weight axis is shifted by `npm run fontweight` in the infra repository, so a requested 400 draws as 300; outlines are untouched."
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "ce555b0a8d498e3bad5b1684d6e9d17058447f83eb49fc80dd288a2b1ca05bb8"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/fonts/robotoflex"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/swagger-ui-dist@5.36.0",
+      "name": "SwaggerUI",
+      "version": "5.36.0",
+      "description": "Generate beautiful documentation from a Swagger-compliant API",
+      "purl": "pkg:npm/swagger-ui-dist@5.36.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "copyright": "Copyright 2020 SmartBear Software Inc.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/swagger-api/swagger-ui"
+        }
+      ],
+      "properties": [
+        {
+          "name": "relearn:notes",
+          "value": "A webpack bundle with its own dependency tree compiled in, not enumerated here for the same reason as Mermaid. Each bundle carries the LICENSE.txt its banner points at."
+        },
+        {
+          "name": "relearn:bundled",
+          "value": "true"
+        },
+        {
+          "name": "relearn:treehash",
+          "value": "8622cd44b34d6a7a13d4a313bdb221809f4236df25482ce5c9568d5c101cd169"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/js/swagger-ui"
+        },
+        {
+          "name": "relearn:path",
+          "value": "assets/css/swagger-ui"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:github/mcshelby/hugo-theme-relearn@9.6.0",
+      "dependsOn": [
+        "pkg:github/pixabay/javascript-autocomplete@1.0.4",
+        "pkg:npm/d3-zoom@3.0.1",
+        "pkg:npm/%40fortawesome/fontawesome-free@7.3.1",
+        "pkg:github/googlefonts/great-vibes@v1.103",
+        "pkg:npm/js-yaml@5.6.0",
+        "pkg:npm/katex@0.18.4",
+        "pkg:npm/lunr@2.3.9",
+        "pkg:npm/lunr-languages@1.24.0",
+        "pkg:npm/mermaid@12.4.1",
+        "pkg:npm/%40orama/orama@3.0.8",
+        "pkg:npm/%40orama/plugin-pt15@3.0.8",
+        "pkg:npm/%40orama/plugin-qps@3.0.8",
+        "relearn:poesieland-seasons",
+        "pkg:github/googlefonts/roboto-flex@3.200",
+        "pkg:npm/swagger-ui-dist@5.36.0"
+      ]
+    },
+    {
+      "ref": "pkg:github/pixabay/javascript-autocomplete@1.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/d3-color@3.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/d3-dispatch@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/d3-drag@3.0.1",
+      "dependsOn": [
+        "pkg:npm/d3-dispatch@3.0.2",
+        "pkg:npm/d3-selection@3.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/d3-ease@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/d3-interpolate@3.0.2",
+      "dependsOn": [
+        "pkg:npm/d3-color@3.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/d3-selection@3.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/d3-timer@3.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/d3-transition@3.0.2",
+      "dependsOn": [
+        "pkg:npm/d3-color@3.1.1",
+        "pkg:npm/d3-dispatch@3.0.2",
+        "pkg:npm/d3-ease@3.0.2",
+        "pkg:npm/d3-interpolate@3.0.2",
+        "pkg:npm/d3-selection@3.0.1",
+        "pkg:npm/d3-timer@3.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/d3-zoom@3.0.1",
+      "dependsOn": [
+        "pkg:npm/d3-dispatch@3.0.2",
+        "pkg:npm/d3-drag@3.0.1",
+        "pkg:npm/d3-interpolate@3.0.2",
+        "pkg:npm/d3-selection@3.0.1",
+        "pkg:npm/d3-transition@3.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40fortawesome/fontawesome-free@7.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/googlefonts/great-vibes@v1.103",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/js-yaml@5.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/katex@0.18.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lunr@2.3.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/lunr-languages@1.24.0",
+      "dependsOn": [
+        "pkg:npm/lunr@2.3.9"
+      ]
+    },
+    {
+      "ref": "pkg:npm/mermaid@12.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40orama/orama@3.0.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40orama/plugin-pt15@3.0.8",
+      "dependsOn": [
+        "pkg:npm/%40orama/orama@3.0.8"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40orama/plugin-qps@3.0.8",
+      "dependsOn": [
+        "pkg:npm/%40orama/orama@3.0.8"
+      ]
+    },
+    {
+      "ref": "relearn:poesieland-seasons",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:github/googlefonts/roboto-flex@3.200",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/swagger-ui-dist@5.36.0",
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+@import 'theme-unicorn-dark.css';
+@import 'effect-text-glowing.css';
+
+:root {
+  /* neon */
+  --TEXT-GLOWING-color: rgba( 255, 255, 255, 1 ); /* color of the glow around text and boxes */
+}

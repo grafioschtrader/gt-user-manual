@@ -1,0 +1,24 @@
+{{- $page := . }}
+{{- $repo := "McShelby/hugo-theme-relearn" }}
+{{- /* the counts are as of the build; without access to GitHub there are no badges */}}
+{{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s" $repo)) }}
+  {{- with .Value }}
+    {{- with transform.Unmarshal . }}
+<p class="github-badges">{{ partial "shortcodes/badge.html" (dict "page" $page "icon" "fa-fw fab fa-github" "title" "Download" "href" (printf "https://github.com/%s/archive/main.zip" $repo) "hint" (printf "Download %s on GitHub" $repo)) }} {{ partial "shortcodes/badge.html" (dict "page" $page "icon" "star" "title" "Star" "content" (lang.FormatNumber 0 .stargazers_count) "href" (printf "https://github.com/%s" $repo) "hint" (printf "Star %s on GitHub" $repo)) }} {{ partial "shortcodes/badge.html" (dict "page" $page "icon" "code-fork" "title" "Fork" "content" (lang.FormatNumber 0 .forks_count) "href" (printf "https://github.com/%s/fork" $repo) "hint" (printf "Fork %s on GitHub" $repo)) }}</p>
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $gen := "Hugo" }}
+{{- $ver := "Relearn" }}
+{{- $url := "https://github.com/McShelby/hugo-theme-relearn" }}
+{{- if ne site.Params.disableGeneratorVersion true }}
+  {{- $gen = print $gen " " (index (findRE `\d+\.\d+\.\d+` hugo.Generator) 0) }}
+  {{- $tag := partial "version.txt" }}
+  {{- $ver = print $ver " " $tag }}
+  {{- $url = printf "https://github.com/McShelby/hugo-theme-relearn/releases/tag/%s" $tag }}
+  {{- if in $ver "+" }}
+    {{- $commit := replaceRE "^.*\\+" "" $ver }}
+    {{- $url = printf "https://github.com/McShelby/hugo-theme-relearn/commit/%s" $commit }}
+  {{- end }}
+{{- end }}
+<p>Built with <a href="{{ $url }}" title="{{ print $ver }}"><i class="fas fa-fw fa-heart"></i></a> by <a href="https://gohugo.io/" title="{{ $gen }}">Hugo</a></p>

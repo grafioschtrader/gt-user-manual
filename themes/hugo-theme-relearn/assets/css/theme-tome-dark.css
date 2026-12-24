@@ -1,0 +1,9 @@
+@import 'theme-book-dark.css';
+@import 'effect-page-glowing.css';
+@import 'effect-callout-light.css';
+@import 'effect-divider-ornamented.css';
+
+:root {
+  /* tome-dark */
+  --PAGE-GLOWING-color: rgba( 128, 64, 17, 1 ); /* color of the glow around the viewport */
+}

@@ -1,0 +1,12 @@
+@import 'theme-pastel-halloween.css';
+@import 'effect-menu-marked.css';
+@import 'effect-corner-glowing.css';
+@import 'effect-divider-ornamented.css';
+@import 'effect-callout-light.css';
+@import 'effect-poesie-halloween.css';
+
+:root {
+  /* poesie-halloween */
+  --CORNER-GLOWING-color: rgba( 157, 136, 176, 1 ); /* color of the glow in the upper end corner */
+  --DIVIDER-ORNAMENTED-content: '\263E'; /* ornament in the middle of dividers, the last quarter moon */
+}

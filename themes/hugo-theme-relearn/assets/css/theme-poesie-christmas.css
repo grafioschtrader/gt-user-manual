@@ -1,0 +1,12 @@
+@import 'theme-pastel-christmas.css';
+@import 'effect-menu-marked.css';
+@import 'effect-corner-glowing.css';
+@import 'effect-divider-ornamented.css';
+@import 'effect-callout-light.css';
+@import 'effect-poesie-christmas.css';
+
+:root {
+  /* poesie-christmas */
+  --CORNER-GLOWING-color: rgba( 204, 176, 118, 1 ); /* color of the glow in the upper end corner */
+  --DIVIDER-ORNAMENTED-content: '\2605'; /* ornament in the middle of dividers, the star, which has no emoji form */
+}

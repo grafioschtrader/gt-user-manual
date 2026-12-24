@@ -1,0 +1,10 @@
+{{- /* Shared pages refer to the library paths. Resolve them against the GT mounts, including section anchors. */ -}}
+{{- $targets := dict "/admindata/user" "/admindata/adminonly"
+                   "/admindata/entitylimit" "/admindata/adminonly/entitylimit"
+                   "/admindata/connectorapikey" "/admindata/adminonly/connectorapikey" -}}
+{{- $args := cond .IsNamedParams .Params (dict "path" (.Get 0)) -}}
+{{- $parts := split $args.path "#" -}}
+{{- with index $targets (index $parts 0) -}}
+  {{- $args = merge $args (dict "path" (printf "%s%s" . (strings.TrimPrefix (index $parts 0) $args.path))) -}}
+{{- end -}}
+{{- relref .Page $args -}}
