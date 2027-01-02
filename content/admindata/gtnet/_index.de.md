@@ -1,6 +1,6 @@
 ---
 title: "GTNet"
-date: 2026-12-30T12:00:00+01:00
+date: 2027-01-01T12:00:00+01:00
 draft: false
 weight: 35
 archetype: "default"
@@ -9,6 +9,19 @@ archetype: "default"
 Die Implementierung von GTNet ist noch nicht vollständig abgeschlossen. Diese Dokumentation beschreibt die geplante und teilweise bereits umgesetzte Funktionalität.
 {{% /callout %}}
 GTNet (Grafioschtrader-Netzwerk) ist ein dezentrales Peer-to-Peer-System, das mehreren Grafioschtrader-Instanzen den Austausch von Finanzdaten ermöglicht. Jede Installation kann gleichzeitig als Datenanbieter und Datennutzer im Netzwerk agieren. Diese Seite gibt einen Überblick über den Aufbau des Netzwerks, über die Stellen im Programm, an denen es wirkt, und über seine Grenzen. Die eigentliche Einrichtung beschreibt [Erste Schritte mit GTNet](gettingstarted/), den laufenden Betrieb [GTNet überwachen](monitoring/).
+
+### Warum GTNet?
+Ein Portfolio lässt sich nur so gut beurteilen wie die Kurse, mit denen es bewertet wird. Diese Kurse müssen irgendwo herkommen, und GT ruft sie über Konnektoren bei Datenanbietern ab. Doch Anbieter ändern ihre Schnittstellen, beschränken den Zugriff oder stellen ihren Dienst ein, und kaum einer deckt alle Wertpapiere ab. Jeder Betreiber einer Portfolio-Software muss solche Lücken normalerweise allein schliessen, obwohl ein anderer den fehlenden Kurs vielleicht längst gespeichert hat.
+
+Hier setzt GTNet an: Was eine Instanz bereits weiss, muss die andere nicht noch einmal suchen. Ob Sie das nutzen, entscheiden Sie selbst. Sie können GT als Insellösung betreiben, dann stammen alle Daten aus Ihren eigenen Quellen. Oder Sie verbinden Ihre Instanz mit anderen, den Gegenparts, und helfen sich gegenseitig aus. Ihre Konnektoren behalten Sie in beiden Fällen, denn GTNet ergänzt sie und ersetzt sie nicht.
+
+![Zwei geschlossene Netze aus je zwei GT-Instanzen, verbunden durch eine neue GTNet-Verbindung zwischen B und D, daneben die austauschbaren Daten und darunter zwei eigenständige Instanzen ohne GTNet](gtnet_linked_networks_de.svg)
+
+Die Grafik zeigt beide Betriebsarten. Die Instanzen E und F arbeiten als Insellösung. A und B bilden ein geschlossenes Netz, C und D ein zweites. Geschlossen heisst hier, dass nur Instanzen teilnehmen, die der jeweilige Administrator zugelassen hat. Die Grösse spielt dabei keine Rolle: Instanz B hat nur einen Benutzer und ist trotzdem ein vollwertiger Gegenpart.
+
+Ein solches Netz wächst Verbindung um Verbindung. Einigen sich B und D, tauschen sie ihre Daten direkt aus. A und C erhalten dadurch keinen neuen Gegenpart, denn jede Verbindung gilt nur zwischen den beiden Instanzen, die sie vereinbart haben. Kurse können trotzdem weiter wandern, wenn eine Instanz dazwischen einen gemeinsamen Kursdatenpool führt und daraus weitergibt, was sie selbst erhalten hat. Wählen Sie Ihre Gegenparts deshalb mit Bedacht. Den Grund dafür erklärt der Abschnitt [Grenzen](#grenzen-die-ausgetauschten-daten-werden-nicht-geprüft).
+
+Rechts in der Grafik steht, was sich austauschen lässt. Bestände, Transaktionen und Mandanten gehören nicht dazu. Ein Gegenpart erfährt aber, zu welchen Wertpapieren Ihre Instanz bei ihm Daten anfragt.
 
 ### Überblick
 GTNet verbindet verschiedene Grafioschtrader-Instanzen miteinander und ermöglicht den gegenseitigen Austausch von Kursdaten. Dabei kann jede Instanz selbst entscheiden, ob sie Daten bereitstellt, empfängt oder beides gleichzeitig tut. Es gibt keine zentrale Stelle, welche das Netz verwaltet: Jede Instanz kennt nur jene Gegenparts, die ihr Administrator erfasst oder zugelassen hat.
@@ -35,7 +48,7 @@ Lieferant und Bezüger sind keine Eigenschaften einer Installation, sondern eine
 Welche Rolle für ein einzelnes Instrument gilt, legen dessen vier Austauschoptionen fest: «Erhalte Intraday Preis» und «Erhalte historische Preisdaten» machen die Instanz zum Bezüger, «Sende Intraday Preise» und «Sende historische Preisdaten» zum Lieferanten. Diese Optionen werden unter [Austausch Preisdaten](exchange/) gepflegt.
 
 ### Arten des Datenaustauschs
-GTNet unterstützt fünf Arten von Daten für den Austausch:
+GTNet unterstützt sechs Arten von Daten für den Austausch:
 - **Intraday-Kurse**: Aktuelle Tageskurse für Wertpapiere und Währungspaare mit OHLCV-Daten (Eröffnung, Hoch, Tief, Schluss, Volumen).
 - **Historische Kurse**: Tägliche Schlusskurse für die Vergangenheit.
 - **Wertpapier-Metadaten**: Stammdaten von Wertpapieren wie ISIN, Name, Anlageklasse, Börseninformationen und Konnektoreinstellungen. Dies ermöglicht das Übernehmen von Wertpapierkonfigurationen aus anderen GTNet-Instanzen. Dazu gehören auch die [Wertpapieraktionen]({{% relref "/basedata/securityaction" %}}), die eine Instanz zu einem Wertpapier erfasst hat, also ISIN-Änderungen, Spin-offs und Fusionen, sowie die Splits des Wertpapiers.

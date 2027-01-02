@@ -1,6 +1,6 @@
 ---
 title: "GTNet"
-date: 2026-12-30T12:00:00+01:00
+date: 2027-01-01T12:00:00+01:00
 draft: false
 weight: 35
 archetype: "default"
@@ -9,6 +9,19 @@ archetype: "default"
 The implementation of GTNet is not yet complete. This documentation describes the planned and partially implemented functionality.
 {{% /callout %}}
 GTNet (Grafioschtrader Network) is a decentralized peer-to-peer system that enables multiple Grafioschtrader instances to exchange financial data. Each installation can simultaneously act as a data provider and data consumer in the network. This page gives an overview of how the network is put together, of the places in the program where it takes effect, and of its limits. The actual setup is described in [Getting Started with GTNet](gettingstarted/), day-to-day operation in [Monitoring GTNet](monitoring/).
+
+### Why GTNet?
+A portfolio can only be judged as well as the prices used to value it. These prices have to come from somewhere, and GT retrieves them from data providers through connectors. But providers change their interfaces, restrict access or discontinue their service, and hardly any of them covers every security. Anyone who runs portfolio software normally has to close such gaps alone, although somebody else may have stored the missing price long ago.
+
+This is where GTNet comes in: what one instance already knows, another does not have to search for again. Whether you use it is up to you. You can run GT as a standalone instance, in which case all data comes from your own sources. Or you can connect your instance with others, the counterparts, and help each other out. You keep your connectors either way, because GTNet supplements them and does not replace them.
+
+![Two closed networks of two GT instances each, joined by a new GTNet link between B and D, next to the data that can be shared, and below them two standalone instances without GTNet](gtnet_linked_networks_en.svg)
+
+The diagram shows both ways of running GT. Instances E and F work on their own. A and B form one closed network, C and D a second one. Closed means here that only instances admitted by the respective administrator take part. Size does not matter: instance B has only one user and is a full counterpart all the same.
+
+Such a network grows link by link. Once B and D have agreed, they exchange their data directly. A and C do not gain a new counterpart through this, because every connection applies only between the two instances that agreed on it. Prices can still travel further if an instance in between keeps a shared price data pool and passes on from it what it has received itself. Choose your counterparts with care for this reason. The section [Limits](#limits-the-exchanged-data-is-not-verified) explains why.
+
+The right-hand side of the diagram lists what can be exchanged. Holdings, transactions and tenants are not part of it. A counterpart does learn, however, which securities your instance asks it about.
 
 ### Overview
 GTNet connects different Grafioschtrader instances with each other and enables the mutual exchange of price data. Each instance can decide for itself whether it provides data, receives data, or does both simultaneously. There is no central authority administering the network: an instance knows only those counterparts its administrator has entered or admitted.
@@ -35,7 +48,7 @@ Supplier and consumer are not properties of an installation but of a single exch
 Which role applies to an individual instrument is decided by its four exchange options: "Receive intraday price" and "Receive historical price data" make the instance a consumer, "Send intraday prices" and "Send historical price data" make it a supplier. These options are maintained under [Exchange price data](exchange/).
 
 ### Types of Data Exchange
-GTNet supports five types of data for exchange:
+GTNet supports six types of data for exchange:
 - **Intraday Prices**: Current day prices for securities and currency pairs with OHLCV data (Open, High, Low, Close, Volume).
 - **Historical Prices**: Daily closing prices for the past.
 - **Security Metadata**: Master data of securities such as ISIN, name, asset class, exchange information and connector settings. This enables the import of security configurations from other GTNet instances. It also includes the [security actions]({{% relref "/basedata/securityaction" %}}) an instance has recorded for a security, that is ISIN changes, spin-offs and mergers, and the splits of the security.
