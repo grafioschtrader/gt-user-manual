@@ -1,0 +1,2 @@
+{{- /* Product name: {{< app >}} gives params.appname, {{< app short >}} gives params.appshort. */ -}}
+{{- if eq (.Get 0) "short" }}{{ site.Params.appshort }}{{ else }}{{ site.Params.appname }}{{ end -}}

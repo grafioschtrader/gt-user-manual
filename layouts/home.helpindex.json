@@ -1,0 +1,32 @@
+{{- /* The manual as one JSON file per language for the MCP server of Grafioschtrader. Its format is a contract with every
+     installed version, see README.md. The English file also carries pages of the wiki when wiki/ was cloned. */ -}}
+{{- $out := slice -}}
+{{- range site.Pages -}}
+  {{- if in (slice "home" "section" "page") .Kind -}}
+  {{- $html := .Content | replaceRE `(?s)<svg.*?</svg>` "" | replaceRE `(?s)<figure[^>]*>\s*</figure>` "" -}}
+  {{- $path := slice -}}
+  {{- range .Ancestors.Reverse -}}{{- if not .IsHome -}}{{- $path = $path | append .Title -}}{{- end -}}{{- end -}}
+  {{- if strings.TrimSpace (plainify $html) -}}
+  {{- $out = $out | append (dict "source" "manual" "url" .Permalink "title" .Title "path" $path
+        "date" (.Date.Format "2006-01-02") "html" $html) -}}
+  {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq site.Language.Lang "en" -}}
+{{- range $dir := slice "installation" "operations" -}}
+  {{- $d := printf "wiki/%s" $dir -}}
+  {{- if fileExists $d -}}
+  {{- range readDir $d -}}
+    {{- if and (strings.HasSuffix .Name ".md") (not (strings.HasPrefix .Name "_")) -}}
+    {{- $name := strings.TrimSuffix ".md" .Name -}}
+    {{- $out = $out | append (dict "source" "wiki"
+          "url" (printf "https://github.com/grafioschtrader/grafioschtrader/wiki/%s" $name)
+          "title" (replace $name "-" " ") "path" (slice "Wiki" (strings.Title $dir))
+          "markdown" (readFile (printf "%s/%s" $d .Name))) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+{{- dict "schemaVersion" 1 "language" site.Language.Lang "generated" (now.UTC.Format "2006-01-02T15:04:05Z")
+      "pages" $out | jsonify (dict "noHTMLEscape" true) -}}

@@ -1,0 +1,12 @@
+@import 'theme-pastel-spring.css';
+@import 'effect-menu-marked.css';
+@import 'effect-corner-glowing.css';
+@import 'effect-divider-ornamented.css';
+@import 'effect-callout-light.css';
+@import 'effect-poesie-spring.css';
+
+:root {
+  /* poesie-spring */
+  --CORNER-GLOWING-color: rgba( 216, 164, 178, 1 ); /* color of the glow in the upper end corner */
+  --DIVIDER-ORNAMENTED-content: '\2740'; /* ornament in the middle of dividers, the florette, which has no emoji form */
+}

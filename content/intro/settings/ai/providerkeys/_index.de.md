@@ -1,0 +1,20 @@
+---
+title: "Sprachmodell-Schlüssel"
+date: 2026-12-28T12:00:00+01:00
+draft: false
+weight: 10
+archetype: "default"
+---
+Mit einem Sprachmodell-Schlüssel kann GT in Ihrem Auftrag ein Sprachmodell fragen. Sie brauchen ihn für die [Funktionen, bei denen GT ein Sprachmodell fragt]({{% relref "/intro/settings/ai#wo-gt-ein-sprachmodell-fragt" %}}). Für einen [KI-Assistenten]({{% relref "/intro/settings/ai/assistant" %}}), der Ihre Daten in GT liest, brauchen Sie keinen Schlüssel. Den Dialog öffnen Sie in der **Menüleiste** über den Menüpunkt **Einstellungen** mit dem Eintrag **Sprachmodell-Schlüssel…**.
+## Anbieter und Kosten
+Unter **Sprachmodell-Schlüssel** verwalten Sie die Anbieter, die GT fragen darf. Die Schlüssel gehören zu Ihrem Heimatmandanten. Anfragen mit diesen Schlüsseln werden bei Ihrem Anbieter abgerechnet. Der Administrator bestimmt, welche Anbieter zur Auswahl stehen; Ollama nutzt die Hardware der Instanz und muss ausdrücklich freigegeben werden.
+## Anbieter hinzufügen
+Wählen Sie **Anbieter hinzufügen**, einen Anbieter und optional ein Modell. Ohne Modellangabe gilt das in der Tabelle angezeigte Standardmodell. Eine kleinere Zahl bei **Reihenfolge Auswertung** wird zuerst versucht. Pro Anbieter ist ein Eintrag möglich, standardmässig höchstens vier insgesamt. Über **Aktiv** können Sie einen Anbieter ausschalten, ohne seinen Schlüssel zu löschen. Mit **Tägliches Abfragelimit** begrenzen Sie die Anfragen pro UTC-Tag über diesen Schlüssel und damit Ihre Kosten; leer heisst kein Limit. Ist das Limit erreicht, versucht GT den nächsten Anbieter der Reihenfolge, und erst wenn alle Schlüssel ihr Limit erreicht haben, hält ein Lauf an. Die Spalte **Anfragen heute** zeigt den Verbrauch des laufenden Tages, fehlgeschlagene Versuche eingeschlossen. Unabhängig davon begrenzt die Instanz die Anfragen jedes Benutzers pro Tag, um ihre Rechenzeit zu schützen.
+## Länge einer Antwort
+**Maximale Ausgabe-Token** legt fest, wie lang eine einzelne Antwort höchstens wird. Erlaubt sind 1000 bis 8000; leer gilt der Standardwert 4000, den die Tabelle und der Platzhalter im Feld zeigen. Viele Modelle denken vor der Antwort nach, und dieses Nachdenken zählt mit, auch wenn Sie es nicht sehen. Ist der Wert zu klein, bricht der Anbieter die Antwort ab. GT verwirft eine abgebrochene Antwort und versucht den nächsten Anbieter der Reihenfolge; berechnet werden Ihnen die verbrauchten Token trotzdem. Bricht ein Anbieter regelmässig ab, erhöhen Sie den Wert. Ein höherer Wert verteuert eine Anfrage nur, wenn das Modell die zusätzlichen Token auch braucht. Eine Antwort, die länger als 60 Sekunden dauert, gilt ebenfalls als fehlgeschlagen.
+## Schlüssel ändern und testen
+Der Schlüssel wird verschlüsselt gespeichert. Die Tabelle zeigt unter **Schlüsselende** nur seine letzten vier Zeichen. Beim Bearbeiten zeigt das Schlüsselfeld das gespeicherte Schlüsselende als Platzhalter, denn der Schlüssel selbst wird nie an den Browser zurückgegeben; ein leer gelassenes Schlüsselfeld bleibt unverändert. Mit **Schlüssel testen** prüfen Sie ausschliesslich den gewählten Eintrag, auch wenn er inaktiv ist. Der Test zählt zum Abfragelimit des Schlüssels und zum persönlichen Tageslimit der Instanz und zeigt Fehler des Anbieters, etwa einen ungültigen Schlüssel, fehlendes Guthaben oder ein nicht verfügbares Modell.
+## Simulationsumgebung, verwaltete Mandanten und Export
+In einer Simulationsumgebung oder einem verwalteten Mandanten ist dieser Menüpunkt ausgeblendet und die Schlüsselverwaltung gesperrt. KI-Anfragen verwenden auch dort die Schlüssel Ihres Heimatmandanten. Schlüssel werden weder exportiert noch bei einem Mandantentransfer übertragen; richten Sie sie in einer neuen Instanz erneut ein. Beim Löschen des Kontos werden die Schlüssel des Heimatmandanten entfernt.
+## Für Administratoren
+Welche Anbieter zur Auswahl stehen und ob Regelvorschläge auf Schlüssel der Instanz ausweichen dürfen, legen Sie unter [Sprachmodelle und Mandantenschlüssel]({{% relref "/admindata/globalsettings#sprachmodelle-und-mandantenschlüssel" %}}) fest.
